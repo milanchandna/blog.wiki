@@ -2,4 +2,14 @@
 
 ADLS is HDFS compatible file system and we will it's advantage in Flume. Flume comes with HDFS sink which is highly configurable. And we will be able to use all those configurations for pushing logs in ADLS as well with few extra properties. Let's see how.
 
-We will start by setting up normal HDFS sink in Flume and then modify few things to get it working for ADLS.
+We will start by setting up normal HDFS sink in Flume and then modify few things to get it working for ADLS. And to keep things simple we will use Memory channel and Sequence Generator as source.
+
+### Setting up HDFS
+First step is to setup the flume conf properties file. In Flume_HOME under /conf directory there is a template file provided already which goes by the name flume-conf.properties.template. I have modified that a bit to make it work with hdfs. Here is a sample file which works with hdfs [flume-conf-hdfs.properties](https://github.com/milanchandna/blog/blob/master/assets/flume-adls/flume-conf-hdfs.properties)
+Notable changes are at the *lines 26, 35, 49*. 
+1. @ line-26 'agent.sinks = hadoop' we have mentioned the sink name we have to setup.
+2. @ line-35 'agent.sinks.hadoop.type = hdfs' we have mentioned the type of sink we want to use. For us it's *hdfs*
+3. @ line 49 'adlagent.sinks.hadoop.hdfs.path = hdfs://localhost:8020/logs/' we have mentioned the path of hdfs where logs have to be stored.
+
+This configuration file is good enough for us to setup HDFS sink in Flume assuming we have right jars in the classpath. We will see which jars are to be included later on. A point to note here is that setting up Hadoop on the server is not mandatory to setup ADLS but just the inclusion of right jars is sufficient.
+
