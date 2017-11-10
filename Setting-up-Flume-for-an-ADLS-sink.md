@@ -1,0 +1,4 @@
+[Apache Flume](https://flume.apache.org/) is used widely to move large amounts of log data reliably and efficiently. One of the commonly used destination to store the logs is HDFS (Hadoop Distributed File System) but it comes with the pain of "Do It Yourself". So here I will explore the option of sending all the logs to ADLS (*Azure Data Lake Store*). According to Microsoft, Azure Data Lake store is HDFS for the cloud. So setting up ADLS sink in Flume will give you huge benefit of low maintenance and high reliability at a better scale. 
+
+ADLS is HDFS compatible file system and we will it's advantage in Flume. Flume comes with HDFS sink which is highly configurable. And we will be able to use all those configurations for pushing logs in ADLS as well with few extra properties. Let's see how.
+
