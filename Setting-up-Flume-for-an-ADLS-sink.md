@@ -2,3 +2,4 @@
 
 ADLS is HDFS compatible file system and we will it's advantage in Flume. Flume comes with HDFS sink which is highly configurable. And we will be able to use all those configurations for pushing logs in ADLS as well with few extra properties. Let's see how.
 
+We will start by setting up normal HDFS sink in Flume and then modify few things to get it working for ADLS.
