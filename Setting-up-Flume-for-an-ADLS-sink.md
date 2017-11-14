@@ -24,3 +24,20 @@ The part we changed is
 
 Here the *accountname* is the name of your adls account that you have to setup in adls. If you haven't done already then please do so [here](https://docs.microsoft.com/en-us/azure/data-lake-store/data-lake-store-get-started-portal). 
 Once you have setup the account you also need to get 3 things namely *application id*, *authentication key* and *OAuth 2.0 token endpoint*. We will need these for Flume to connect to your account safely. [Here](https://docs.microsoft.com/en-us/azure/data-lake-store/data-lake-store-service-to-service-authenticate-using-active-directory) is how to get them.
+
+After setting flume conf properties file, we have to add a new file in same directory, FLUME_HOME/conf/ directory. This file should be named as *core-site.xml* and a sample reference for this file can be found [here](https://github.com/milanchandna/blog/blob/master/assets/flume-adls/core-site.xml). *core-site.xml* is the Hadoop's configuration file which should be present in the Flume's classpath. Since we are focusing on system where Hadoop installation is not required, we manually included this xml in Flume's conf directory. Otherwise *core-site.xml* present in Hadoop conf directory could have been modified but that's a discussion for some other time. If you notice we only have ADLS specific configuration in this xml since that is all what we want. Here you particularly have to focus on #FILL-IN-HERE# values which should be filled correctly by you according to your ADLS account.
+
+* @line24 value for *dfs.adls.oauth2.refresh.url* will be *OAuth 2.0 token endpoint* obtained from previous step.
+* @line29 value for *dfs.adls.oauth2.client.id* will be *application id* obtained from previous step.
+* @line34 value for *dfs.adls.oauth2.credential* will be *authentication key* obtained from previous step.
+
+Here we are done setting up ADLS related configurations and last step remaining is inclusion of right jars.
+
+### Inclusion of jar's
+For ADLS to work we need to include few Hadoop and Azure related jars, which could have been optional if Hadoop was already there on system. But we will not assume that and will include all necessary jars. These jars are:
+* [hadoop-auth-2.8.1.jar](https://mvnrepository.com/artifact/org.apache.hadoop/hadoop-auth/2.8.1)
+* [hadoop-common-2.8.1.jar](https://mvnrepository.com/artifact/org.apache.hadoop/hadoop-common/2.8.1)
+* [hadoop-azure-datalake-2.8.1](https://mvnrepository.com/artifact/org.apache.hadoop/hadoop-azure-datalake/2.8.1)
+* [azure-data-lake-store-sdk-2.2.3](https://mvnrepository.com/artifact/com.microsoft.azure/azure-data-lake-store-sdk/2.2.3)
+
+All these jars should be included FLUME_HOME/lib/ directory for Flume to pick them up. If you notice, specific versions are provided for all these jars because these are the tested ones. You can definitely try the latest version of these jars but beware of compatibility issues.
